@@ -17,6 +17,7 @@ import { useControlled } from './internal/useControlled.js';
 import { useSyncApi } from './internal/useSyncApi.js';
 import { useForwardedRef } from './internal/useForwardedRef.js';
 import { useHlId } from './internal/useHlId.js';
+import { withPopoverTarget } from './internal/popoverTarget.js';
 
 /** The menu id, shared so the trigger's `popovertarget` matches before hydration. */
 const DropdownContext = createContext<string | undefined>(undefined);
@@ -107,18 +108,11 @@ export type DropdownTriggerProps = ButtonHTMLAttributes<HTMLButtonElement>;
 export const DropdownTrigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
   function DropdownTrigger({ children, type, ...rest }, ref) {
     const menuId = useContext(DropdownContext);
-    // React passes the camelCase prop through verbatim; the DOM attribute is
-    // lowercase, so set it as such for byte-identical server and client markup.
-    const target = { popovertarget: rest.popoverTarget ?? menuId };
+    // Spell the prop the way the running React version expects (see
+    // withPopoverTarget) so the lowercase DOM attribute renders without a warning.
+    const buttonProps = withPopoverTarget(rest, rest.popoverTarget ?? menuId);
     return (
-      <button
-        {...rest}
-        {...target}
-        popoverTarget={undefined}
-        ref={ref}
-        type={type ?? 'button'}
-        data-hl-dropdown-trigger
-      >
+      <button {...buttonProps} ref={ref} type={type ?? 'button'} data-hl-dropdown-trigger>
         {children}
       </button>
     );

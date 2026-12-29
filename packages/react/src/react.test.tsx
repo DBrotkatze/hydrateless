@@ -171,8 +171,8 @@ describe('Dropdown', () => {
         </DropdownMenu>
       </Dropdown>,
     );
-    expect(html).toContain('popovertarget="hl-dropdown-menu-');
-    const [, id] = html.match(/popovertarget="([^"]+)"/)!;
+    expect(html).toMatch(/popovertarget="hl-dropdown-menu-/i);
+    const [, id] = html.match(/popovertarget="([^"]+)"/i)!;
     expect(html).toContain(`id="${id}"`);
     expect(html).toContain('class="hl-dropdown-menu"');
     expect(html).toContain('popover="auto"');
@@ -799,7 +799,7 @@ describe('Overlay triggers', () => {
     );
     expect(html).toContain('command="show-modal" commandfor="confirm"');
     expect(html).toContain('command="close" commandfor="nav"');
-    expect(html).toContain('popovertarget="info" popovertargetaction="show"');
+    expect(html).toMatch(/popovertarget="info" popovertargetaction="show"/i);
     expect(html).toContain('class="hl-popover"');
   });
 });

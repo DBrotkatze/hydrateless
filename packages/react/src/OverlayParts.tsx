@@ -1,4 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes } from 'react';
+import { withPopoverTarget } from './internal/popoverTarget.js';
 import { cx } from './util.js';
 
 /** Props for {@link ModalTrigger}. */
@@ -119,19 +120,9 @@ export interface PopoverTriggerProps extends ButtonHTMLAttributes<HTMLButtonElem
  */
 export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>(
   function PopoverTrigger({ target, action = 'toggle', type, children, ...rest }, ref) {
-    const attrs = {
-      popovertarget: target,
-      popovertargetaction: action === 'toggle' ? undefined : action,
-    };
+    const buttonProps = withPopoverTarget(rest, target, action === 'toggle' ? undefined : action);
     return (
-      <button
-        {...rest}
-        {...attrs}
-        popoverTarget={undefined}
-        popoverTargetAction={undefined}
-        ref={ref}
-        type={type ?? 'button'}
-      >
+      <button {...buttonProps} ref={ref} type={type ?? 'button'}>
         {children}
       </button>
     );
